@@ -5,12 +5,9 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        coll = {}
-        for i,num  in enumerate(nums):
-            complement = target - num
-            if complement in coll:
-                return [i,coll[complement]]
-            coll[num] = i
-        
-
-        
+        hashmap = {}
+        for i, num in enumerate(nums):
+            coll = target - num
+            if coll in hashmap:
+                return [i, hashmap[coll]]
+            hashmap[num] = i
